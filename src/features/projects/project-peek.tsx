@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from "react";
 import {
   Badge,
+  Icon,
   Box,
   Button,
   CloseButton,
@@ -41,7 +42,7 @@ export function ProjectPeek({ project, children, defaultOpen = false }: ProjectP
       <Drawer.Trigger asChild>
         {children ?? (
           <Button variant="outline">
-            <PanelRight size={16} />
+            <Icon as={PanelRight} size="sm" />
             詳細を開く
           </Button>
         )}
@@ -49,7 +50,7 @@ export function ProjectPeek({ project, children, defaultOpen = false }: ProjectP
       <Portal>
         <Drawer.Backdrop />
         <Drawer.Positioner>
-          <Drawer.Content colorPalette="teal">
+          <Drawer.Content>
             <Drawer.Header p="card" borderBottomWidth="1px">
               <Stack gap="inline" pe="8">
                 <Text fontSize="xs" color="fg.muted" fontWeight="medium">
@@ -118,9 +119,9 @@ export function ProjectPeek({ project, children, defaultOpen = false }: ProjectP
                 target="_blank"
                 rel="noreferrer"
                 fontSize="sm"
-                color="teal.fg"
+                color="brand.fg"
               >
-                Drawer のドキュメント <ArrowUpRight size={14} />
+                Drawer のドキュメント <Icon as={ArrowUpRight} size="xs" />
               </Link>
               <Drawer.ActionTrigger asChild>
                 <Button variant="outline">閉じる</Button>

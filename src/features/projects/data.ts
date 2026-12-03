@@ -11,7 +11,7 @@ export const projects = [
     date: "2026-12-04",
     updated: "12月4日",
     progress: 72,
-    colorPalette: "teal",
+    colorPalette: "brand",
   },
   {
     id: "navigation",
@@ -37,7 +37,7 @@ export const projects = [
     date: "2026-12-02",
     updated: "12月2日",
     progress: 48,
-    colorPalette: "teal",
+    colorPalette: "brand",
   },
   {
     id: "stories",

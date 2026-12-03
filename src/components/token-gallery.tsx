@@ -15,8 +15,8 @@ const colors = [
   { name: "canvas", usage: "アプリ全体の背景" },
   { name: "bg", usage: "カードとヘッダー" },
   { name: "bg.subtle", usage: "控えめな背景" },
-  { name: "teal.solid", usage: "主要なアクション" },
-  { name: "teal.subtle", usage: "選択中の背景" },
+  { name: "brand.solid", usage: "主要なアクション" },
+  { name: "brand.subtle", usage: "選択中の背景" },
   { name: "border", usage: "境界線" },
 ] as const;
 
@@ -57,7 +57,7 @@ export function TokenGallery() {
                 </Text>
               </Box>
               <HStack gap="inline">
-                <Box w={system.token.var(`spacing.${name}`)} h="4" bg="teal.solid" rounded="sm" />
+                <Box w={system.token.var(`spacing.${name}`)} h="4" bg="brand.solid" rounded="sm" />
                 <Text fontSize="xs" color="fg.muted">
                   {spacingValue(name)}
                 </Text>
@@ -94,10 +94,10 @@ export function TokenGallery() {
           <Box
             borderWidth="1px"
             borderStyle="dashed"
-            borderColor="teal.emphasized"
+            borderColor="brand.emphasized"
             rounded="lg"
             p="card"
-            bg="teal.subtle"
+            bg="brand.subtle"
           >
             <Stack gap="group">
               <Heading size="sm">カードの内側は card</Heading>

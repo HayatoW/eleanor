@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Avatar,
   Badge,
   Button,
   Card,
@@ -7,6 +8,7 @@ import {
   Flex,
   Heading,
   HStack,
+  Icon,
   Input,
   InputGroup,
   NativeSelect,
@@ -19,6 +21,8 @@ import { ArrowUpRight, FolderOpen, Search } from "lucide-react";
 import { projects } from "./data";
 import { ProjectPeek } from "./project-peek";
 
+// https://chakra-ui.com/docs/components/table
+// https://chakra-ui.com/docs/components/avatar
 export function ProjectList() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
@@ -46,7 +50,7 @@ export function ProjectList() {
           </Badge>
         </Flex>
         <Flex gap="inline" direction={{ base: "column", sm: "row" }}>
-          <InputGroup startElement={<Search size={16} />} flex="1" maxW={{ sm: "sm" }}>
+          <InputGroup startElement={<Icon as={Search} size="sm" />} flex="1" maxW={{ sm: "sm" }}>
             <Input
               aria-label="プロジェクトを検索"
               placeholder="プロジェクトを検索…"
@@ -91,13 +95,14 @@ export function ProjectList() {
                       <ProjectPeek project={project}>
                         <Button
                           variant="plain"
+                          px="0"
                           h="auto"
                           py="1"
                           textAlign="start"
                           whiteSpace="normal"
                           justifyContent="start"
                           color="fg"
-                          _hover={{ color: "teal.fg" }}
+                          _hover={{ color: "brand.fg" }}
                         >
                           <Stack gap="1" align="start">
                             <Text fontWeight="medium">{project.name}</Text>
@@ -105,7 +110,7 @@ export function ProjectList() {
                               {project.category}
                             </Text>
                           </Stack>
-                          <ArrowUpRight size={16} />
+                          <Icon as={ArrowUpRight} size="sm" />
                         </Button>
                       </ProjectPeek>
                     </Table.Cell>
@@ -116,17 +121,9 @@ export function ProjectList() {
                     </Table.Cell>
                     <Table.Cell hideBelow="lg">
                       <HStack gap="inline">
-                        <Flex
-                          boxSize="7"
-                          rounded="full"
-                          bg="bg.muted"
-                          align="center"
-                          justify="center"
-                          fontSize="2xs"
-                          color="fg.muted"
-                        >
-                          {project.initials}
-                        </Flex>
+                        <Avatar.Root size="2xs" colorPalette="gray">
+                          <Avatar.Fallback name={project.owner}>{project.initials}</Avatar.Fallback>
+                        </Avatar.Root>
                         <Text fontSize="sm">{project.owner}</Text>
                       </HStack>
                     </Table.Cell>

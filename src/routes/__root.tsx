@@ -12,6 +12,7 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 });
 
+// https://chakra-ui.com/docs/components/concepts/composition
 function NotFound() {
   return (
     <Stack align="start" gap="group">

@@ -5,7 +5,7 @@ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 const config = defineConfig({
   globalCss: {
     body: { bg: "canvas", color: "fg" },
-    html: { colorPalette: "teal" },
+    html: { colorPalette: "brand" },
   },
   theme: {
     tokens: {
@@ -20,6 +20,19 @@ const config = defineConfig({
     semanticTokens: {
       colors: {
         canvas: { value: { base: "{colors.gray.50}", _dark: "{colors.gray.950}" } },
+        // Alias Chakra's complete semantic palette, including its dark values.
+        // Change the source palette here; components never name the brand hue.
+        // https://chakra-ui.com/docs/theming/customization/colors
+        brand: {
+          solid: { value: "{colors.teal.solid}" },
+          contrast: { value: "{colors.teal.contrast}" },
+          fg: { value: "{colors.teal.fg}" },
+          subtle: { value: "{colors.teal.subtle}" },
+          muted: { value: "{colors.teal.muted}" },
+          emphasized: { value: "{colors.teal.emphasized}" },
+          focusRing: { value: "{colors.teal.focusRing}" },
+          border: { value: "{colors.teal.border}" },
+        },
       },
       spacing: {
         gutter: { value: "{spacing.6}", description: "Desktop page inset" },

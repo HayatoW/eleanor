@@ -43,6 +43,8 @@ const metrics = [
   },
 ];
 
+// https://chakra-ui.com/docs/components/card
+// https://chakra-ui.com/docs/styling/responsive-design
 function Home() {
   return (
     <Stack gap="section">
@@ -55,7 +57,7 @@ function Home() {
         <Button asChild variant="outline" size="sm">
           <Link to="/about">
             実装ガイド
-            <ArrowRight size={16} />
+            <Icon as={ArrowRight} size="sm" />
           </Link>
         </Button>
       </Flex>
@@ -89,17 +91,17 @@ function Home() {
             <Flex
               boxSize="10"
               rounded="lg"
-              bg="teal.subtle"
+              bg="brand.subtle"
               align="center"
               justify="center"
               flexShrink="0"
             >
-              <Icon as={Layers} color="teal.fg" size="md" />
+              <Icon as={Layers} color="brand.fg" size="md" />
             </Flex>
             <Box flex="1">
               <HStack gap="inline" mb="inline">
                 <Heading size="sm">同じルールが、すべての画面に。</Heading>
-                <Badge colorPalette="teal">Tokens</Badge>
+                <Badge>Tokens</Badge>
               </HStack>
               <Text fontSize="sm" color="fg.muted" lineHeight="tall">
                 色も余白も、ひとつのテーマから。アプリケーションと Storybook
@@ -109,7 +111,7 @@ function Home() {
             <Button asChild variant="ghost" size="sm">
               <Link to="/tokens">
                 トークンを見る
-                <ArrowRight size={16} />
+                <Icon as={ArrowRight} size="sm" />
               </Link>
             </Button>
           </Flex>

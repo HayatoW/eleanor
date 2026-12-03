@@ -65,7 +65,7 @@ Chakra の 4px ベースの標準スケールを変更せず、`semanticTokens.s
 
 構造的な余白は `gap="section"`、`p="card"` などで指定し、小さな調整には標準トークンを使います。ページ余白は `p={{ base: "gutterCompact", md: "gutter" }}` で統一しています。CLI の型生成で独自トークンの入力補完を利用できます。`strictTokens` は有効にせず、`auto`・`0`・`1px` の境界線などは標準の CSS 値を素直に使います。
 
-色は `bg`、`fg.muted`、`border` といった標準 semantic token を優先し、追加色はアプリ背景の `canvas` のみです。ブランド色には標準の teal パレットを使います。ボタンやカードの recipe は標準のままです。
+色は `bg`、`fg.muted`、`border` といった標準 semantic token を優先します。追加色はアプリ背景の `canvas` と、標準の teal の明暗に追従する `brand` の semantic palette です。ブランドの色相は `system.ts` の `brand` の参照先だけで変更でき、`html` の `colorPalette` をアプリ・Storybook・Portal が共有します。ボタンやカードの recipe は標準のままです。
 
 ### アクセシビリティ
 

@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import {
+  Avatar,
   Badge,
   Box,
   Button,
@@ -47,8 +48,8 @@ function Brand({ compact = false }: { compact?: boolean }) {
       justify={compact ? "center" : "start"}
     >
       <Flex
-        bg="teal.solid"
-        color="teal.contrast"
+        bg="brand.solid"
+        color="brand.contrast"
         boxSize="8"
         rounded="lg"
         align="center"
@@ -89,9 +90,9 @@ function Navigation({
           title={compact ? label : undefined}
           _hover={{ bg: "bg.muted" }}
           _currentPage={{
-            bg: "teal.subtle",
-            color: "teal.fg",
-            _hover: { bg: "teal.subtle" },
+            bg: "brand.subtle",
+            color: "brand.fg",
+            _hover: { bg: "brand.subtle" },
           }}
         >
           <Link
@@ -133,7 +134,7 @@ export function AppShell({
   }
 
   return (
-    <Flex minH="100dvh" colorPalette="teal">
+    <Flex minH="100dvh">
       <ChakraLink
         href="#main-content"
         position="fixed"
@@ -253,7 +254,7 @@ export function AppShell({
                   variant="ghost"
                   aria-label="メニューを開く"
                 >
-                  <Menu size={20} />
+                  <Icon as={Menu} size="md" />
                 </IconButton>
               </Drawer.Trigger>
               <Text hideBelow="sm" color="fg.muted" fontSize="sm">
@@ -282,19 +283,10 @@ export function AppShell({
               >
                 <Icon as={isDark ? Sun : Moon} size="md" />
               </IconButton>
-              <Flex
-                rounded="full"
-                bg="teal.subtle"
-                color="teal.fg"
-                boxSize="8"
-                align="center"
-                justify="center"
-                fontSize="xs"
-                fontWeight="semibold"
-                aria-label="Eleanor サンプル"
-              >
-                EL
-              </Flex>
+              {/* https://chakra-ui.com/docs/components/avatar */}
+              <Avatar.Root size="xs" colorPalette="brand">
+                <Avatar.Fallback name="Eleanor サンプル">EL</Avatar.Fallback>
+              </Avatar.Root>
             </HStack>
           </Flex>
           <Box
@@ -326,7 +318,7 @@ export function AppShell({
               rel="noreferrer"
               color="fg.muted"
             >
-              Chakra UI ドキュメント <ArrowUpRight size={14} />
+              Chakra UI ドキュメント <Icon as={ArrowUpRight} size="xs" />
             </ChakraLink>
           </Flex>
         </Flex>

@@ -1,9 +1,11 @@
-import { Card, Code, Heading, Link, Stack, Text } from "@chakra-ui/react";
+import { Icon, Card, Code, Heading, Link, Stack, Text } from "@chakra-ui/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { PageHeading } from "../components/page-heading";
 
+// https://chakra-ui.com/docs/components/card
+// https://chakra-ui.com/docs/components/link
 const principles = [
   {
     title: "標準を土台に、小さく足す",
@@ -57,7 +59,7 @@ function About() {
       {principles.map(({ title, description, source, href }, index) => (
         <Card.Root key={title} variant="outline">
           <Card.Body p="card" gap="group">
-            <Text fontSize="xs" color="teal.fg" fontWeight="semibold">
+            <Text fontSize="xs" color="brand.fg" fontWeight="semibold">
               0{index + 1}
             </Text>
             <Heading size="md">{title}</Heading>
@@ -72,11 +74,11 @@ function About() {
               target="_blank"
               rel="noreferrer"
               fontSize="sm"
-              color="teal.fg"
+              color="brand.fg"
               alignSelf="start"
             >
               公式ドキュメント
-              <ArrowUpRight size={14} />
+              <Icon as={ArrowUpRight} size="xs" />
             </Link>
           </Card.Body>
         </Card.Root>
