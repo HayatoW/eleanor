@@ -145,6 +145,7 @@ export function AppShell({
         position="sticky"
         top="0"
         h="100dvh"
+        overflowY="auto"
       >
         <Brand compact={!sidebarOpen} />
         <Separator />
