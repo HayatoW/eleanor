@@ -21,5 +21,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
-export const Open: Story = { args: { defaultOpen: true } };
+export const Open: Story = {
+  args: { defaultOpen: true },
+  // Confine the initially open modal to an iframe instead of blocking all Docs.
+  parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
+};
 export const Completed: Story = { args: { project: projects[3] } };
