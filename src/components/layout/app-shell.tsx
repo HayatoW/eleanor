@@ -142,7 +142,7 @@ export function AppShell({
     <Flex minH="100dvh">
       {/* React 19 hoists this element to the document head, including in this SPA.
           https://react.dev/reference/react-dom/components/title */}
-      <title>{pageTitle} | Eleanor</title>
+      <title>{`${pageTitle} | Eleanor`}</title>
       <ChakraLink
         href="#main-content"
         position="fixed"
