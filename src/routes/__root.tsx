@@ -1,37 +1,25 @@
+import { Button, Heading, Stack, Text } from "@chakra-ui/react";
 import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 
+import { AppShell } from "../components/layout/app-shell";
+
 export const Route = createRootRoute({
-  component: RootLayout,
+  component: () => (
+    <AppShell>
+      <Outlet />
+    </AppShell>
+  ),
   notFoundComponent: NotFound,
 });
 
-function RootLayout() {
-  return (
-    <>
-      <header className="site-header">
-        <Link to="/" className="brand" activeOptions={{ exact: true }}>
-          Eleanor
-        </Link>
-        <nav aria-label="Main navigation">
-          <Link to="/" activeOptions={{ exact: true }}>
-            Home
-          </Link>
-          <Link to="/about">About</Link>
-        </nav>
-      </header>
-      <main className="page">
-        <Outlet />
-      </main>
-    </>
-  );
-}
-
 function NotFound() {
   return (
-    <>
-      <h1>Page not found</h1>
-      <p>This page does not exist.</p>
-      <Link to="/">Back to home</Link>
-    </>
+    <Stack align="start" gap="group">
+      <Heading as="h1">ページが見つかりません</Heading>
+      <Text color="fg.muted">URL をご確認いただくか、概要へお戻りください。</Text>
+      <Button asChild variant="outline">
+        <Link to="/">概要へ戻る</Link>
+      </Button>
+    </Stack>
   );
 }
