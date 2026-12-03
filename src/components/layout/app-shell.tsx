@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   Badge,
   Box,
@@ -15,6 +15,7 @@ import {
   Separator,
   Stack,
   Text,
+  useBreakpointValue,
 } from "@chakra-ui/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -86,7 +87,12 @@ function Navigation({
           justifyContent={compact ? "center" : "start"}
           color="fg.muted"
           title={compact ? label : undefined}
-          _currentPage={{ bg: "teal.subtle", color: "teal.fg" }}
+          _hover={{ bg: "bg.muted" }}
+          _currentPage={{
+            bg: "teal.subtle",
+            color: "teal.fg",
+            _hover: { bg: "teal.subtle" },
+          }}
         >
           <Link
             to={to}
@@ -111,11 +117,20 @@ export function AppShell({
   defaultSidebarOpen?: boolean;
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(defaultSidebarOpen);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileMenuLocation, setMobileMenuLocation] = useState<string | null>(null);
+  const desktopToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const isDesktop = useBreakpointValue({ base: false, md: true }, { ssr: false }) ?? false;
   const { resolvedTheme, forcedTheme, setTheme } = useTheme();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const { pathname, href } = useRouterState({ select: (state) => state.location });
   const pageTitle = navigation.find(({ to }) => to === pathname)?.label ?? "ページが見つかりません";
   const isDark = (forcedTheme ?? resolvedTheme) === "dark";
+
+  // Clear stale modal state before rendering on route history/breakpoint changes.
+  // https://chakra-ui.com/docs/styling/responsive-design
+  if (mobileMenuLocation !== null && (isDesktop || mobileMenuLocation !== href)) {
+    setMobileMenuLocation(null);
+  }
 
   return (
     <Flex minH="100dvh" colorPalette="teal">
@@ -179,8 +194,9 @@ export function AppShell({
         )}
         <Box p="group" borderTopWidth="1px">
           <Button
+            ref={desktopToggleRef}
             w="full"
-            variant="ghost"
+            variant="plain"
             size="sm"
             justifyContent="center"
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -197,8 +213,9 @@ export function AppShell({
           https://chakra-ui.com/docs/components/drawer */}
       <Drawer.Root
         placement="start"
-        open={mobileOpen}
-        onOpenChange={({ open }) => setMobileOpen(open)}
+        open={mobileMenuLocation === href && !isDesktop}
+        onOpenChange={({ open }) => setMobileMenuLocation(open ? href : null)}
+        finalFocusEl={() => (isDesktop ? desktopToggleRef.current : mobileTriggerRef.current)}
       >
         <Portal>
           <Drawer.Backdrop />
@@ -208,7 +225,7 @@ export function AppShell({
                 <Drawer.Title>ナビゲーション</Drawer.Title>
               </Drawer.Header>
               <Drawer.Body p="0">
-                <Navigation onNavigate={() => setMobileOpen(false)} />
+                <Navigation onNavigate={() => setMobileMenuLocation(null)} />
               </Drawer.Body>
               <Drawer.CloseTrigger asChild>
                 <CloseButton aria-label="メニューを閉じる" size="sm" />
@@ -230,7 +247,12 @@ export function AppShell({
           >
             <HStack gap="inline" minW="0">
               <Drawer.Trigger asChild>
-                <IconButton hideFrom="md" variant="ghost" aria-label="メニューを開く">
+                <IconButton
+                  ref={mobileTriggerRef}
+                  hideFrom="md"
+                  variant="ghost"
+                  aria-label="メニューを開く"
+                >
                   <Menu size={20} />
                 </IconButton>
               </Drawer.Trigger>
