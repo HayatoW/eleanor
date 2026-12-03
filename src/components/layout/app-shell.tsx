@@ -76,6 +76,7 @@ function Navigation({
   compact?: boolean;
   onNavigate?: () => void;
 }) {
+  const routeId = useRouterState({ select: (state) => state.matches.at(-1)?.routeId });
   return (
     <Stack as="nav" aria-label="メインナビゲーション" gap="inline" p={compact ? "inline" : "3"}>
       {navigation.map(({ to, label, icon }) => (
@@ -97,7 +98,8 @@ function Navigation({
         >
           <Link
             to={to}
-            activeOptions={{ exact: true }}
+            activeOptions={{ exact: true, includeSearch: false }}
+            aria-current={routeId === to ? "page" : undefined}
             onClick={onNavigate}
             aria-label={compact ? label : undefined}
           >
@@ -123,8 +125,11 @@ export function AppShell({
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const isDesktop = useBreakpointValue({ base: false, md: true }, { ssr: false }) ?? false;
   const { resolvedTheme, forcedTheme, setTheme } = useTheme();
-  const { pathname, href } = useRouterState({ select: (state) => state.location });
-  const pageTitle = navigation.find(({ to }) => to === pathname)?.label ?? "ページが見つかりません";
+  const href = useRouterState({ select: (state) => state.location.href });
+  // Use the matched route, not the raw URL: Router accepts trailing slash/case variants.
+  // https://tanstack.com/router/latest/docs/framework/react/guide/route-matching
+  const routeId = useRouterState({ select: (state) => state.matches.at(-1)?.routeId });
+  const pageTitle = navigation.find(({ to }) => to === routeId)?.label ?? "ページが見つかりません";
   const isDark = (forcedTheme ?? resolvedTheme) === "dark";
 
   // Clear stale modal state before rendering on route history/breakpoint changes.
@@ -135,6 +140,9 @@ export function AppShell({
 
   return (
     <Flex minH="100dvh">
+      {/* React 19 hoists this element to the document head, including in this SPA.
+          https://react.dev/reference/react-dom/components/title */}
+      <title>{pageTitle} | Eleanor</title>
       <ChakraLink
         href="#main-content"
         position="fixed"
