@@ -16,7 +16,7 @@ const preview: Preview = {
     withThemeByClassName({ defaultTheme: "light", themes: { light: "light", dark: "dark" } }),
     (Story, context) => (
       <Provider forcedTheme={context.globals.theme === "dark" ? "dark" : "light"}>
-        <Box colorPalette="teal" color="fg">
+        <Box colorPalette="teal" color="fg" bg="canvas">
           <Story />
         </Box>
       </Provider>
