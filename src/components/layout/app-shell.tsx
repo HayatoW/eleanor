@@ -39,6 +39,15 @@ const navigation = [
   { to: "/about", label: "実装ガイド", icon: BookOpen },
 ] as const;
 
+function useCurrentRouteId() {
+  return useRouterState({
+    select: (state) =>
+      state.matches.some((match) => match.status === "notFound")
+        ? undefined
+        : state.matches.at(-1)?.routeId,
+  });
+}
+
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <HStack
@@ -76,7 +85,7 @@ function Navigation({
   compact?: boolean;
   onNavigate?: () => void;
 }) {
-  const routeId = useRouterState({ select: (state) => state.matches.at(-1)?.routeId });
+  const routeId = useCurrentRouteId();
   return (
     <Stack as="nav" aria-label="メインナビゲーション" gap="inline" p={compact ? "inline" : "3"}>
       {navigation.map(({ to, label, icon }) => (
@@ -128,7 +137,7 @@ export function AppShell({
   const href = useRouterState({ select: (state) => state.location.href });
   // Use the matched route, not the raw URL: Router accepts trailing slash/case variants.
   // https://tanstack.com/router/latest/docs/framework/react/guide/route-matching
-  const routeId = useRouterState({ select: (state) => state.matches.at(-1)?.routeId });
+  const routeId = useCurrentRouteId();
   const pageTitle = navigation.find(({ to }) => to === routeId)?.label ?? "ページが見つかりません";
   const isDark = (forcedTheme ?? resolvedTheme) === "dark";
 
