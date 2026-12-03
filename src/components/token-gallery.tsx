@@ -20,6 +20,13 @@ const colors = [
   { name: "border", usage: "境界線" },
 ] as const;
 
+function spacingValue(name: string) {
+  const reference = system.tokens.getByName(`spacing.${name}`)?.originalValue;
+  return typeof reference === "string" && reference.startsWith("{")
+    ? system.token(reference.slice(1, -1))
+    : reference;
+}
+
 export function TokenGallery() {
   return (
     <Stack gap="section">
@@ -50,9 +57,9 @@ export function TokenGallery() {
                 </Text>
               </Box>
               <HStack gap="inline">
-                <Box w={name} h="4" bg="teal.solid" rounded="sm" />
+                <Box w={system.token.var(`spacing.${name}`)} h="4" bg="teal.solid" rounded="sm" />
                 <Text fontSize="xs" color="fg.muted">
-                  {system.tokens.getByName(`spacing.${name}`)?.value}
+                  {spacingValue(name)}
                 </Text>
               </HStack>
               <Code size="sm" variant="subtle">{`gap="${name}"`}</Code>

@@ -61,7 +61,7 @@ Chakra の 4px ベースの標準スケールを変更せず、`semanticTokens.s
 | `gutterCompact` | `4` (16px)       | モバイルのページ余白           |
 | `gutter`        | `6` (24px)       | md 以上のページ余白            |
 
-構造的な余白は `gap="section"`、`p="card"` などで指定し、小さな調整には標準トークンを使います。ページ余白は `p={{ base: "gutterCompact", md: "gutter" }}` で統一しています。`strictTokens: true` と CLI の型生成で、色・余白などの生値や未知のトークンを型チェック時に検出します。
+構造的な余白は `gap="section"`、`p="card"` などで指定し、小さな調整には標準トークンを使います。ページ余白は `p={{ base: "gutterCompact", md: "gutter" }}` で統一しています。CLI の型生成で独自トークンの入力補完を利用できます。`strictTokens` は有効にせず、`auto`・`0`・`1px` の境界線などは標準の CSS 値を素直に使います。
 
 色は `bg`、`fg.muted`、`border` といった標準 semantic token を優先し、追加色はアプリ背景の `canvas` のみです。ブランド色には標準の teal パレットを使います。ボタンやカードの recipe は標準のままです。
 

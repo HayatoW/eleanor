@@ -36,7 +36,7 @@ export function ProjectPeek({ project, children, defaultOpen = false }: ProjectP
       placement="end"
       size={{ base: "full", sm: "md" }}
       open={open}
-      onOpenChange={({ open }) => setOpen(open)}
+      onOpenChange={(details) => setOpen(details.open)}
     >
       <Drawer.Trigger asChild>
         {children ?? (

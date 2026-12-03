@@ -3,7 +3,6 @@ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 // Keep Chakra's default recipes and scales; only add application-level decisions.
 // https://chakra-ui.com/docs/theming/overview
 const config = defineConfig({
-  strictTokens: true,
   globalCss: {
     body: { bg: "canvas", color: "fg" },
     html: { colorPalette: "teal" },

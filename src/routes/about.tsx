@@ -36,7 +36,7 @@ const principles = [
   {
     title: "アプリと Storybook を同じテーマで",
     description:
-      "Provider とトークンは共通です。Storybook では明暗テーマをツールバーで切り替え、サイドピークや一覧を単独でも確認できます。strictTokens と typegen でトークンの誤りを型検査します。",
+      "Provider とトークンは共通です。Storybook では明暗テーマをツールバーで切り替え、サイドピークや一覧を単独でも確認できます。typegen で独自トークンの型と入力補完を生成します。",
     source: ".storybook/preview.tsx",
     href: "https://chakra-ui.com/docs/get-started/frameworks/storybook",
   },
