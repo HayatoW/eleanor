@@ -23,7 +23,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Open: Story = {
   args: { defaultOpen: true },
-  // Confine the initially open modal to an iframe instead of blocking all Docs.
-  parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
+  // Show this state in Canvas only: auto-opening a portal would obstruct Docs.
+  // https://storybook.js.org/docs/writing-docs/autodocs
+  tags: ["!autodocs"],
 };
 export const Completed: Story = { args: { project: projects[3] } };
