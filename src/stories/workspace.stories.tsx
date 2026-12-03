@@ -9,7 +9,8 @@ function Workspace({ initialPath }: { initialPath: "/" | "/tokens" | "/about" })
     () => createAppRouter(createMemoryHistory({ initialEntries: [initialPath] })),
     [initialPath],
   );
-  return <RouterProvider router={router} />;
+  // A new initial route creates a new router; remount its loading lifecycle too.
+  return <RouterProvider key={initialPath} router={router} />;
 }
 
 const meta = {
