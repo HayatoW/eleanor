@@ -21,6 +21,8 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     docs: {
+      // Browser-like scroll restoration must stay inside this router's iframe.
+      story: { inline: false, iframeHeight: 760 },
       description: {
         component:
           "SPA と同じルートツリーを memory history で表示します。サイドメニューは下部のボタンで開閉でき、狭い画面ではヘッダーから Drawer を開けます。テーマは Storybook のツールバーで切り替えてください。",
