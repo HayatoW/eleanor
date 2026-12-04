@@ -8,6 +8,8 @@ const meta = {
   component: ProjectPeek,
   args: { project: projects[0], defaultOpen: false },
   argTypes: { children: { control: false }, project: { control: false } },
+  // defaultOpen is an initial state, so Controls remounts the example when it changes.
+  render: (args) => <ProjectPeek key={String(args.defaultOpen)} {...args} />,
   parameters: {
     docs: {
       description: {
