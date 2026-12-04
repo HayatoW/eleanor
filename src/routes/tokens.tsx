@@ -11,8 +11,8 @@ function Tokens() {
     <Stack gap="section">
       <PageHeading
         eyebrow="DESIGN TOKENS"
-        title="一貫性は、小さな約束から。"
-        description="src/theme/system.ts が唯一の定義元。標準のスケールに、アプリのための役割を添えています。"
+        title="デザイントークン一覧"
+        description="色と余白は src/theme/system.ts で定義しています。Chakra UI の標準スケールに、用途別のトークンを追加しています。"
       />
       <TokenGallery />
     </Stack>

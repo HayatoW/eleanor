@@ -32,13 +32,13 @@ const metrics = [
   {
     label: "進行中",
     value: projects.filter((p) => p.status === "進行中").length,
-    note: "着実に、ひとつずつ",
+    note: "進行中のプロジェクト数",
     icon: Timer,
   },
   {
     label: "完了",
     value: projects.filter((p) => p.status === "完了").length,
-    note: "次の取り組みへの土台",
+    note: "完了したプロジェクト数",
     icon: CheckCheck,
   },
 ];
@@ -51,8 +51,8 @@ function Home() {
       <Flex justify="space-between" align="start" gap="group" flexWrap="wrap">
         <PageHeading
           eyebrow="WORKSPACE OVERVIEW"
-          title="心地よい、作業のかたち。"
-          description="必要なものを、必要な場所へ。Chakra UI v3 でつくる、小さなワークスペース。"
+          title="プロジェクトの概要"
+          description="Chakra UI v3 と TanStack Router を使用した、プロジェクト管理画面のサンプルです。"
         />
         <Button asChild variant="outline" size="sm">
           <Link to="/about">
@@ -100,12 +100,11 @@ function Home() {
             </Flex>
             <Box flex="1">
               <HStack gap="inline" mb="inline">
-                <Heading size="sm">同じルールが、すべての画面に。</Heading>
+                <Heading size="sm">共通のデザイントークン</Heading>
                 <Badge>Tokens</Badge>
               </HStack>
               <Text fontSize="sm" color="fg.muted" lineHeight="tall">
-                色も余白も、ひとつのテーマから。アプリケーションと Storybook
-                で共通のデザイントークンを使っています。
+                アプリケーションと Storybook で、色と余白のデザイントークンを共有しています。
               </Text>
             </Box>
             <Button asChild variant="ghost" size="sm">

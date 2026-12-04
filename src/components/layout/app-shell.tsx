@@ -202,7 +202,7 @@ export function AppShell({
             <HStack gap="inline" mb="inline">
               <Icon as={CircleHelp} size="sm" />
               <Text fontSize="sm" fontWeight="medium">
-                小さく、素直につくる
+                Chakra UI v3 の実装サンプル
               </Text>
             </HStack>
             <Text fontSize="xs" color="fg.muted" lineHeight="tall">

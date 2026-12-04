@@ -32,9 +32,9 @@ export function TokenGallery() {
     <Stack gap="section">
       <Card.Root variant="outline">
         <Card.Header p="card" pb="0">
-          <Heading size="md">役割で決める余白</Heading>
+          <Heading size="md">余白のトークン</Heading>
           <Text fontSize="sm" color="fg.muted">
-            4px ベースの標準スケールを、用途のわかる名前で参照します。
+            Chakra UI の標準スケールに、用途別の名前を付けています。
           </Text>
         </Card.Header>
         <Card.Body p="card" gap="group">
@@ -69,9 +69,10 @@ export function TokenGallery() {
       </Card.Root>
       <Card.Root variant="outline">
         <Card.Header p="card" pb="0">
-          <Heading size="md">意味で選ぶ色</Heading>
+          <Heading size="md">色のトークン</Heading>
           <Text fontSize="sm" color="fg.muted">
-            背景・文字・境界線には semantic token を。ライト／ダークに追従します。
+            背景・文字・境界線の色は semantic token
+            で指定し、ライト／ダークの切り替えに対応させています。
           </Text>
         </Card.Header>
         <Card.Body p="card">
@@ -90,7 +91,7 @@ export function TokenGallery() {
       </Card.Root>
       <Card.Root variant="outline">
         <Card.Body p="card" gap="group">
-          <Heading size="md">余白を組み合わせる</Heading>
+          <Heading size="md">余白の指定例</Heading>
           <Box
             borderWidth="1px"
             borderStyle="dashed"
@@ -100,9 +101,10 @@ export function TokenGallery() {
             bg="brand.subtle"
           >
             <Stack gap="group">
-              <Heading size="sm">カードの内側は card</Heading>
+              <Heading size="sm">カードの内側の余白</Heading>
               <Text fontSize="sm" color="fg.muted">
-                要素の間は group。アイコンとラベルのように近い関係は inline。
+                カードの内側には card、要素の間には group、アイコンとラベルの間には inline
+                を指定しています。
               </Text>
               <HStack gap="inline" flexWrap="wrap">
                 <Code>p="card"</Code>

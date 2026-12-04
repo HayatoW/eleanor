@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "アプリと同じ system.ts から値を読む、生きたトークン一覧です。ツールバーの theme で light / dark を切り替えられます。",
+          "アプリと共通の system.ts に定義されたデザイントークンを表示します。ツールバーでライト／ダークを切り替えられます。",
       },
     },
   },
