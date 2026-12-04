@@ -18,7 +18,7 @@ import {
   Text,
   useBreakpointValue,
 } from "@chakra-ui/react";
-import { Link, useMatchRoute, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   BookOpen,
@@ -40,12 +40,12 @@ const navigation = [
 ] as const;
 
 function useCurrentRouteId() {
-  const matchRoute = useMatchRoute();
-  // Match the complete path, not a partial route retained to render a 404 layout.
-  // https://tanstack.com/router/latest/docs/framework/react/api/router/useMatchRouteHook
-  return navigation.find(({ to }) =>
-    matchRoute({ to, fuzzy: false, caseSensitive: false, includeSearch: false }),
-  )?.to;
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  // These static navigation paths follow Router's case-insensitive/slash matching.
+  // Full-path comparison excludes partial matches retained for 404 layouts.
+  // https://tanstack.com/router/latest/docs/framework/react/guide/route-matching
+  const normalizedPath = pathname.toLowerCase().replace(/\/$/u, "") || "/";
+  return navigation.find(({ to }) => to === normalizedPath)?.to;
 }
 
 function Brand({ compact = false }: { compact?: boolean }) {
