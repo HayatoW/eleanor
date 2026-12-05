@@ -31,8 +31,8 @@ export function ProjectList() {
   );
 
   return (
-    <Card.Root variant="outline" overflow="hidden">
-      <Card.Header p="card" gap="group">
+    <Card.Root variant="outline" composition="projectList">
+      <Card.Header gap="group">
         <Flex
           justify="space-between"
           align={{ base: "start", sm: "center" }}
@@ -41,11 +41,11 @@ export function ProjectList() {
         >
           <HStack gap="inline">
             <Heading size="md">プロジェクト</Heading>
-            <Badge variant="subtle" colorPalette="gray">
+            <Badge variant="subtle" tone="neutral">
               {visibleProjects.length}
             </Badge>
           </HStack>
-          <Badge variant="outline" colorPalette="gray">
+          <Badge variant="outline" tone="neutral">
             サンプルデータ
           </Badge>
         </Flex>
@@ -74,12 +74,12 @@ export function ProjectList() {
           </NativeSelect.Root>
         </Flex>
       </Card.Header>
-      <Card.Body p="0">
+      <Card.Body>
         {visibleProjects.length > 0 ? (
           <Table.ScrollArea>
-            <Table.Root size="md">
+            <Table.Root size="md" appearance="projects">
               <Table.Header>
-                <Table.Row bg="bg.subtle">
+                <Table.Row>
                   <Table.ColumnHeader ps="card">プロジェクト名</Table.ColumnHeader>
                   <Table.ColumnHeader>ステータス</Table.ColumnHeader>
                   <Table.ColumnHeader hideBelow="lg">担当者</Table.ColumnHeader>
@@ -93,20 +93,10 @@ export function ProjectList() {
                   <Table.Row key={project.id}>
                     <Table.Cell ps="card" py="group">
                       <ProjectPeek project={project}>
-                        <Button
-                          variant="plain"
-                          px="0"
-                          h="auto"
-                          py="1"
-                          textAlign="start"
-                          whiteSpace="normal"
-                          justifyContent="start"
-                          color="fg"
-                          _hover={{ color: "brand.fg" }}
-                        >
+                        <Button variant="projectLink">
                           <Stack gap="1" align="start">
-                            <Text fontWeight="medium">{project.name}</Text>
-                            <Text fontWeight="normal" fontSize="xs" color="fg.muted">
+                            <Text textStyle="label">{project.name}</Text>
+                            <Text textStyle="category" layerStyle="mutedText">
                               {project.category}
                             </Text>
                           </Stack>
@@ -115,24 +105,22 @@ export function ProjectList() {
                       </ProjectPeek>
                     </Table.Cell>
                     <Table.Cell>
-                      <Badge colorPalette={project.colorPalette} whiteSpace="nowrap">
-                        {project.status}
-                      </Badge>
+                      <Badge status={project.status}>{project.status}</Badge>
                     </Table.Cell>
                     <Table.Cell hideBelow="lg">
                       <HStack gap="inline">
-                        <Avatar.Root size="2xs" colorPalette="gray">
+                        <Avatar.Root size="2xs" tone="neutral">
                           <Avatar.Fallback name={project.owner}>{project.initials}</Avatar.Fallback>
                         </Avatar.Root>
-                        <Text fontSize="sm">{project.owner}</Text>
+                        <Text textStyle="sm">{project.owner}</Text>
                       </HStack>
                     </Table.Cell>
                     <Table.Cell
                       hideBelow="md"
                       textAlign="end"
                       pe="card"
-                      color="fg.muted"
-                      fontSize="sm"
+                      layerStyle="mutedText"
+                      textStyle="sm"
                     >
                       <time dateTime={project.date}>{project.updated}</time>
                     </Table.Cell>
@@ -165,8 +153,8 @@ export function ProjectList() {
           </EmptyState.Root>
         )}
       </Card.Body>
-      <Card.Footer borderTopWidth="1px" px="card" py="group">
-        <Text fontSize="xs" color="fg.muted">
+      <Card.Footer>
+        <Text textStyle="caption" layerStyle="mutedText">
           プロジェクト名を選ぶと、サイドピークで詳細を確認できます。
         </Text>
       </Card.Footer>

@@ -22,6 +22,13 @@ const principles = [
     href: "https://chakra-ui.com/docs/theming/semantic-tokens",
   },
   {
+    title: "共通の見た目をテーマで定義する",
+    description:
+      "Button など単一の要素には recipe、Drawer など複数の部位には slot recipe を使います。文字は textStyles、背景や枠線は layerStyles にまとめ、画面側には配置と状態管理を残します。",
+    source: "src/theme/slot-recipes.ts",
+    href: "https://chakra-ui.com/docs/theming/slot-recipes",
+  },
+  {
     title: "Chakra UI の Drawer を使用する",
     description:
       "Drawer を右側に配置し、モーダルの既定値を保ちます。キーボードのフォーカス制御・Esc・背景クリック・スクロール制御は、Chakra UI の標準機能を使用しています。モバイルでは全幅で表示します。",
@@ -58,23 +65,22 @@ function About() {
       />
       {principles.map(({ title, description, source, href }, index) => (
         <Card.Root key={title} variant="outline">
-          <Card.Body p="card" gap="group">
-            <Text fontSize="xs" color="brand.fg" fontWeight="semibold">
+          <Card.Body gap="group">
+            <Text textStyle="step" layerStyle="brandText">
               0{index + 1}
             </Text>
             <Heading size="md">{title}</Heading>
-            <Text color="fg.muted" fontSize="sm" lineHeight="tall">
+            <Text textStyle="body" layerStyle="mutedText">
               {description}
             </Text>
-            <Code alignSelf="start" whiteSpace="normal" wordBreak="break-all">
+            <Code alignSelf="start" textStyle="sourcePath">
               {source}
             </Code>
             <Link
               href={href}
               target="_blank"
               rel="noreferrer"
-              fontSize="sm"
-              color="brand.fg"
+              variant="documentation"
               alignSelf="start"
             >
               公式ドキュメント

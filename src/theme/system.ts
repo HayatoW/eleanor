@@ -1,4 +1,8 @@
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
+import { layerStyles } from "./layer-styles";
+import { recipes } from "./recipes";
+import { slotRecipes } from "./slot-recipes";
+import { textStyles } from "./text-styles";
 
 // Keep Chakra's default recipes and scales; only add application-level decisions.
 // https://chakra-ui.com/docs/theming/overview
@@ -8,6 +12,10 @@ const config = defineConfig({
     html: { colorPalette: "brand" },
   },
   theme: {
+    recipes,
+    slotRecipes,
+    textStyles,
+    layerStyles,
     tokens: {
       sizes: {
         sidebar: { value: "15rem" },

@@ -31,13 +31,13 @@ export function TokenGallery() {
   return (
     <Stack gap="section">
       <Card.Root variant="outline">
-        <Card.Header p="card" pb="0">
+        <Card.Header>
           <Heading size="md">余白のトークン</Heading>
-          <Text fontSize="sm" color="fg.muted">
+          <Text textStyle="sm" layerStyle="mutedText">
             Chakra UI の標準スケールに、用途別の名前を付けています。
           </Text>
         </Card.Header>
-        <Card.Body p="card" gap="group">
+        <Card.Body gap="group">
           {/* Resolve the real system tokens, not a second set of swatch values.
             https://chakra-ui.com/docs/theming/overview#token */}
           {spacingRoles.map(({ name, usage }) => (
@@ -47,18 +47,17 @@ export function TokenGallery() {
               gap="inline"
               alignItems="center"
               py="inline"
-              borderBottomWidth="1px"
-              _last={{ borderBottomWidth: "0" }}
+              layerStyle="dividedRow"
             >
               <Box>
                 <Code>{name}</Code>
-                <Text fontSize="xs" mt="1" color="fg.muted">
+                <Text textStyle="caption" mt="1" layerStyle="mutedText">
                   {usage}
                 </Text>
               </Box>
               <HStack gap="inline">
-                <Box w={system.token.var(`spacing.${name}`)} h="4" bg="brand.solid" rounded="sm" />
-                <Text fontSize="xs" color="fg.muted">
+                <Box w={system.token.var(`spacing.${name}`)} h="4" layerStyle="spacingBar" />
+                <Text textStyle="caption" layerStyle="mutedText">
                   {spacingValue(name)}
                 </Text>
               </HStack>
@@ -68,20 +67,21 @@ export function TokenGallery() {
         </Card.Body>
       </Card.Root>
       <Card.Root variant="outline">
-        <Card.Header p="card" pb="0">
+        <Card.Header>
           <Heading size="md">色のトークン</Heading>
-          <Text fontSize="sm" color="fg.muted">
+          <Text textStyle="sm" layerStyle="mutedText">
             背景・文字・境界線の色は semantic token
             で指定し、ライト／ダークの切り替えに対応させています。
           </Text>
         </Card.Header>
-        <Card.Body p="card">
+        <Card.Body>
           <SimpleGrid columns={{ base: 2, md: 3 }} gap="group">
             {colors.map(({ name, usage }) => (
               <Stack key={name} gap="inline">
-                <Box h="20" bg={name} borderWidth="1px" rounded="lg" />
+                {/* This background is the data being demonstrated, not UI decoration. */}
+                <Box h="20" bg={name} layerStyle="tokenSwatch" />
                 <Code alignSelf="start">{name}</Code>
-                <Text fontSize="xs" color="fg.muted">
+                <Text textStyle="caption" layerStyle="mutedText">
                   {usage}
                 </Text>
               </Stack>
@@ -90,19 +90,12 @@ export function TokenGallery() {
         </Card.Body>
       </Card.Root>
       <Card.Root variant="outline">
-        <Card.Body p="card" gap="group">
+        <Card.Body gap="group">
           <Heading size="md">余白の指定例</Heading>
-          <Box
-            borderWidth="1px"
-            borderStyle="dashed"
-            borderColor="brand.emphasized"
-            rounded="lg"
-            p="card"
-            bg="brand.subtle"
-          >
+          <Box layerStyle="tokenExample" p="card">
             <Stack gap="group">
               <Heading size="sm">カードの内側の余白</Heading>
-              <Text fontSize="sm" color="fg.muted">
+              <Text textStyle="sm" layerStyle="mutedText">
                 カードの内側には card、要素の間には group、アイコンとラベルの間には inline
                 を指定しています。
               </Text>

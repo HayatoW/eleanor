@@ -17,7 +17,7 @@ function NotFound() {
   return (
     <Stack align="start" gap="group">
       <Heading as="h1">ページが見つかりません</Heading>
-      <Text color="fg.muted">URL をご確認いただくか、概要へお戻りください。</Text>
+      <Text layerStyle="mutedText">URL をご確認いただくか、概要へお戻りください。</Text>
       <Button asChild variant="outline">
         <Link to="/">概要へ戻る</Link>
       </Button>
