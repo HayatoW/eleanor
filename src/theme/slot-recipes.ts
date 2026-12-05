@@ -7,7 +7,7 @@ import {
   tableAnatomy,
 } from "@chakra-ui/react/anatomy";
 
-// Multipart component styles are selected at the root and shared with its slots.
+// 複数の部位を持つコンポーネントは、Root で選んだスタイルを各 slot に共有します。
 // https://chakra-ui.com/docs/theming/slot-recipes#theme-usage
 export const slotRecipes = {
   appShell: defineSlotRecipe({

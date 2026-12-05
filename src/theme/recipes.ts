@@ -1,6 +1,6 @@
 import { defineRecipe } from "@chakra-ui/react";
 
-// Extend the built-in recipes, rather than introducing replacement UI components.
+// 独自の UI コンポーネントに置き換えず、Chakra 標準の recipe を拡張します。
 // https://chakra-ui.com/docs/theming/recipes#theme-usage
 export const recipes = {
   button: defineRecipe({
@@ -33,7 +33,7 @@ export const recipes = {
     base: { whiteSpace: "nowrap" },
     variants: {
       tone: { neutral: { colorPalette: "gray" } },
-      // Domain data contains statuses, not presentation choices such as palettes.
+      // データにはステータスだけを持たせ、配色はテーマ側で決めます。
       status: {
         進行中: { colorPalette: "brand" },
         レビュー待ち: { colorPalette: "purple" },

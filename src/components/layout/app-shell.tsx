@@ -42,8 +42,8 @@ const navigation = [
 
 function useCurrentRouteId() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  // These static navigation paths follow Router's case-insensitive/slash matching.
-  // Full-path comparison excludes partial matches retained for 404 layouts.
+  // Router に合わせ、大文字・小文字と末尾のスラッシュを区別せずに現在地を判定します。
+  // パス全体を比較し、404 画面で残る親ルートの部分一致は除外します。
   // https://tanstack.com/router/latest/docs/framework/react/guide/route-matching
   const normalizedPath = pathname.toLowerCase().replace(/\/$/u, "") || "/";
   return navigation.find(({ to }) => to === normalizedPath)?.to;
@@ -82,7 +82,7 @@ function Navigation({
   return (
     <Stack as="nav" aria-label="メインナビゲーション" gap="inline" p={compact ? "inline" : "3"}>
       {navigation.map(({ to, label, icon }) => (
-        // asChild preserves TanStack Router's native anchor and active state.
+        // asChild で TanStack Router のリンク要素と現在地の状態をそのまま使います。
         // https://chakra-ui.com/docs/components/concepts/composition
         <Button
           key={to}
@@ -114,7 +114,7 @@ export function AppShell({
   children: ReactNode;
   defaultSidebarOpen?: boolean;
 }) {
-  // Apply the theme's multipart styles without a replacement component layer.
+  // 独自のラッパーを作らず、テーマに定義した部位ごとのスタイルを適用します。
   // https://chakra-ui.com/docs/theming/slot-recipes
   const shellRecipe = useSlotRecipe({ key: "appShell" });
   const styles = shellRecipe();
@@ -125,13 +125,13 @@ export function AppShell({
   const isDesktop = useBreakpointValue({ base: false, md: true }, { ssr: false }) ?? false;
   const { resolvedTheme, forcedTheme, setTheme } = useTheme();
   const href = useRouterState({ select: (state) => state.location.href });
-  // The shared identity handles case/slash variants and excludes partial 404 matches.
+  // 現在地の判定をナビと共有し、表記の違いや 404 画面でもタイトルを一致させます。
   // https://tanstack.com/router/latest/docs/framework/react/guide/route-matching
   const routeId = useCurrentRouteId();
   const pageTitle = navigation.find(({ to }) => to === routeId)?.label ?? "ページが見つかりません";
   const isDark = (forcedTheme ?? resolvedTheme) === "dark";
 
-  // Clear stale modal state before rendering on route history/breakpoint changes.
+  // 履歴移動や画面幅の変更時は、描画前に不要になったモーダルの状態を解除します。
   // https://chakra-ui.com/docs/styling/responsive-design
   if (mobileMenuLocation !== null && (isDesktop || mobileMenuLocation !== href)) {
     setMobileMenuLocation(null);
@@ -139,13 +139,13 @@ export function AppShell({
 
   return (
     <Flex minH="100dvh">
-      {/* React 19 hoists this element to the document head, including in this SPA.
+      {/* React 19 は SPA でもこの要素をドキュメントの head に移します。
           https://react.dev/reference/react-dom/components/title */}
       <title>{`${pageTitle} | Eleanor`}</title>
       <ChakraLink href="#main-content" css={styles.skipLink} p="inline">
         本文へ移動
       </ChakraLink>
-      {/* CSS breakpoints keep desktop and mobile presentation in sync with Chakra.
+      {/* Chakra の CSS ブレークポイントで、デスクトップとモバイルの表示を切り替えます。
           https://chakra-ui.com/docs/styling/responsive-design */}
       <Flex
         as="aside"
@@ -197,7 +197,7 @@ export function AppShell({
           </Button>
         </Box>
       </Flex>
-      {/* A modal Drawer supplies focus trapping, Escape, backdrop and focus return.
+      {/* モーダルの Drawer に、フォーカストラップ・Escape・背景・フォーカス復帰を任せます。
           https://chakra-ui.com/docs/components/drawer */}
       <Drawer.Root
         placement="start"

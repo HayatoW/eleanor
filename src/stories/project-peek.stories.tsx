@@ -8,7 +8,7 @@ const meta = {
   component: ProjectPeek,
   args: { project: projects[0], defaultOpen: false },
   argTypes: { children: { control: false }, project: { control: false } },
-  // defaultOpen is an initial state, so Controls remounts the example when it changes.
+  // defaultOpen は初期値なので、Controls で変更したら再マウントして反映します。
   render: (args) => <ProjectPeek key={String(args.defaultOpen)} {...args} />,
   parameters: {
     docs: {
@@ -25,7 +25,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Open: Story = {
   args: { defaultOpen: true },
-  // Show this state in Canvas only: auto-opening a portal would obstruct Docs.
+  // 自動で開く Portal が Docs を覆わないよう、この状態は Canvas だけに表示します。
   // https://storybook.js.org/docs/writing-docs/autodocs
   tags: ["!autodocs"],
 };

@@ -29,8 +29,8 @@ export interface ProjectPeekProps {
 export function ProjectPeek({ project, children, defaultOpen = false }: ProjectPeekProps) {
   const [open, setOpen] = useState(defaultOpen);
 
-  // Keep the accessible modal defaults: focus trap, scroll lock, Escape and focus return.
-  // A non-modal peek is deliberately avoided, per Chakra's accessibility guidance.
+  // 標準モーダルのフォーカストラップ・スクロール固定・Escape・フォーカス復帰を維持します。
+  // Chakra のアクセシビリティ指針に従い、非モーダルのサイドピークにはしません。
   // https://chakra-ui.com/docs/components/drawer
   return (
     <Drawer.Root

@@ -1,6 +1,6 @@
 import { defineLayerStyles } from "@chakra-ui/react";
 
-// Reusable visual treatments, independent of page-specific layout.
+// 画面固有の配置とは分けて、共通の背景・枠線・文字色などを定義します。
 // https://chakra-ui.com/docs/styling/layer-styles
 export const layerStyles = defineLayerStyles({
   canvas: { value: { bg: "canvas", color: "fg" } },

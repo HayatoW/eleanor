@@ -1,6 +1,6 @@
 import { defineTextStyles } from "@chakra-ui/react";
 
-// Typography roles; colors and surfaces belong to layer styles / recipes.
+// 用途ごとの文字スタイルを定義します。色や背景は layerStyles・recipe で指定します。
 // https://chakra-ui.com/docs/styling/text-styles
 export const textStyles = defineTextStyles({
   body: { value: { fontSize: "sm", lineHeight: "tall" } },

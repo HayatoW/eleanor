@@ -38,7 +38,7 @@ export function TokenGallery() {
           </Text>
         </Card.Header>
         <Card.Body gap="group">
-          {/* Resolve the real system tokens, not a second set of swatch values.
+          {/* 見本用の値を別に持たず、実際の system のトークンを参照します。
             https://chakra-ui.com/docs/theming/overview#token */}
           {spacingRoles.map(({ name, usage }) => (
             <SimpleGrid
@@ -78,7 +78,7 @@ export function TokenGallery() {
           <SimpleGrid columns={{ base: 2, md: 3 }} gap="group">
             {colors.map(({ name, usage }) => (
               <Stack key={name} gap="inline">
-                {/* This background is the data being demonstrated, not UI decoration. */}
+                {/* この背景色は画面の装飾ではなく、表示対象のトークンそのものです。 */}
                 <Box h="20" bg={name} layerStyle="tokenSwatch" />
                 <Code alignSelf="start">{name}</Code>
                 <Text textStyle="caption" layerStyle="mutedText">
