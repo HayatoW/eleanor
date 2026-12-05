@@ -1,11 +1,5 @@
 import { defineSlotRecipe } from "@chakra-ui/react";
-import {
-  avatarAnatomy,
-  cardAnatomy,
-  drawerAnatomy,
-  progressAnatomy,
-  tableAnatomy,
-} from "@chakra-ui/react/anatomy";
+import { avatarAnatomy, cardAnatomy, drawerAnatomy, tableAnatomy } from "@chakra-ui/react/anatomy";
 
 // 複数の部位を持つコンポーネントは、Root で選んだスタイルを各 slot に共有します。
 // https://chakra-ui.com/docs/theming/slot-recipes#theme-usage
@@ -59,10 +53,6 @@ export const slotRecipes = {
   table: defineSlotRecipe({
     slots: tableAnatomy.keys(),
     variants: { appearance: { projects: { header: { "& tr": { bg: "bg.subtle" } } } } },
-  }),
-  progress: defineSlotRecipe({
-    slots: progressAnatomy.keys(),
-    base: { track: { rounded: "full" } },
   }),
   avatar: defineSlotRecipe({
     slots: avatarAnatomy.keys(),

@@ -44,7 +44,7 @@ CI では lint・format・型チェック・アプリと Storybook の両ビル�
 | ------------------------------------- | ---------------------------------------------------------------- |
 | `src/theme/system.ts`                 | テーマの入口とトークン定義。`defaultConfig` に共通スタイルを追加 |
 | `src/theme/recipes.ts`                | Button・Badge・Heading・Link の用途別スタイル                    |
-| `src/theme/slot-recipes.ts`           | AppShell・Card・Drawer・Table・Avatar・Progress の部位別スタイル |
+| `src/theme/slot-recipes.ts`           | AppShell・Card・Drawer・Table・Avatar の部位別スタイル           |
 | `src/theme/text-styles.ts`            | 見出し補助・本文・注記などの文字スタイル                         |
 | `src/theme/layer-styles.ts`           | 共通の文字色・背景・枠線・装飾                                   |
 | `src/components/ui/provider.tsx`      | アプリ／Storybook 共通の ChakraProvider + next-themes            |
@@ -85,7 +85,7 @@ Chakra の 4px ベースの標準スケールを変更せず、`semanticTokens.s
 
 たとえばナビ項目のホバー・現在地表示は Button の `navigation` variant、一覧の行から開くボタンは `projectLink` variant です。Card の `composition="projectList"` はヘッダー・本文・フッターの共通余白を、Drawer の `variant="sidePeek"` は各部位の余白と区切り線を定義します。プロジェクトデータには色を持たせず、Badge の `status` variant がステータスに応じた色を決めます。
 
-画面固有の配置（Flex の向き・gap・幅・位置・レスポンシブな表示切り替え）は style props に残します。これは画面の構造を読めるようにするためです。既存の `size`・`variant` は標準 recipe の選択なので、そのまま使用します。
+画面固有の配置（Flex の向き・gap・幅・位置・レスポンシブな表示切り替え）は style props に残します。これは画面の構造を読めるようにするためです。既存の `size`・`variant`・`shape` は標準 recipe の選択なので、そのまま使用します。たとえば Progress の角丸には独自の指定を足さず、標準の `shape="full"` を使います。
 
 トークン一覧の `bg={name}` とトークン参照による棒の幅だけは、表示対象のデータそのものです。テーマに値を複製せず、実際のトークンを表示します。recipe や style の追加・変更後は `npm run typegen` で型を更新してください（`postinstall` と型チェックでも実行されます）。
 

@@ -244,7 +244,7 @@ export function AppShell({
                   <Icon as={Menu} size="md" />
                 </IconButton>
               </Drawer.Trigger>
-              <Text hideBelow="sm" textStyle="sm" layerStyle="mutedText">
+              <Text hideBelow="sm" textStyle="small" layerStyle="mutedText">
                 ワークスペース
               </Text>
               <Text hideBelow="sm" layerStyle="subtleText">

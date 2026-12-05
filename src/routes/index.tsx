@@ -66,14 +66,14 @@ function Home() {
           <Card.Root key={label} variant="outline">
             <Card.Body gap="group">
               <HStack justify="space-between">
-                <Text textStyle="sm" layerStyle="mutedText">
+                <Text textStyle="small" layerStyle="mutedText">
                   {label}
                 </Text>
                 <Icon as={icon} size="md" layerStyle="mutedText" />
               </HStack>
               <Heading size="3xl" textStyle="metric">
                 {value}
-                <Text as="span" textStyle="sm" layerStyle="mutedText" ms="inline">
+                <Text as="span" textStyle="small" layerStyle="mutedText" ms="inline">
                   件
                 </Text>
               </Heading>

@@ -88,7 +88,7 @@ export function ProjectPeek({ project, children, defaultOpen = false }: ProjectP
                   </DataList.Item>
                 </DataList.Root>
                 {/* https://chakra-ui.com/docs/components/progress */}
-                <Progress.Root value={project.progress} size="sm">
+                <Progress.Root value={project.progress} size="sm" shape="full">
                   <HStack justify="space-between" mb="inline">
                     <Progress.Label>進捗</Progress.Label>
                     <Progress.ValueText />

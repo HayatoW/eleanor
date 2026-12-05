@@ -112,7 +112,7 @@ export function ProjectList() {
                         <Avatar.Root size="2xs" tone="neutral">
                           <Avatar.Fallback name={project.owner}>{project.initials}</Avatar.Fallback>
                         </Avatar.Root>
-                        <Text textStyle="sm">{project.owner}</Text>
+                        <Text textStyle="small">{project.owner}</Text>
                       </HStack>
                     </Table.Cell>
                     <Table.Cell
@@ -120,7 +120,7 @@ export function ProjectList() {
                       textAlign="end"
                       pe="card"
                       layerStyle="mutedText"
-                      textStyle="sm"
+                      textStyle="small"
                     >
                       <time dateTime={project.date}>{project.updated}</time>
                     </Table.Cell>

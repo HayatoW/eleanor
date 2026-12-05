@@ -33,7 +33,7 @@ export function TokenGallery() {
       <Card.Root variant="outline">
         <Card.Header>
           <Heading size="md">余白のトークン</Heading>
-          <Text textStyle="sm" layerStyle="mutedText">
+          <Text textStyle="small" layerStyle="mutedText">
             Chakra UI の標準スケールに、用途別の名前を付けています。
           </Text>
         </Card.Header>
@@ -69,7 +69,7 @@ export function TokenGallery() {
       <Card.Root variant="outline">
         <Card.Header>
           <Heading size="md">色のトークン</Heading>
-          <Text textStyle="sm" layerStyle="mutedText">
+          <Text textStyle="small" layerStyle="mutedText">
             背景・文字・境界線の色は semantic token
             で指定し、ライト／ダークの切り替えに対応させています。
           </Text>
@@ -95,7 +95,7 @@ export function TokenGallery() {
           <Box layerStyle="tokenExample" p="card">
             <Stack gap="group">
               <Heading size="sm">カードの内側の余白</Heading>
-              <Text textStyle="sm" layerStyle="mutedText">
+              <Text textStyle="small" layerStyle="mutedText">
                 カードの内側には card、要素の間には group、アイコンとラベルの間には inline
                 を指定しています。
               </Text>
