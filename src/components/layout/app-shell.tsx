@@ -173,7 +173,7 @@ export function AppShell({
           <Box m="group" p="group" layerStyle="outlinedInset">
             <HStack gap="inline" mb="inline">
               <Icon as={CircleHelp} size="sm" />
-              <Text textStyle="label">Chakra UI v3 の実装サンプル</Text>
+              <Text textStyle="uiLabel">Chakra UI v3 の実装サンプル</Text>
             </HStack>
             <Text textStyle="hint" layerStyle="mutedText">
               Chakra UI の標準を活かした、リファレンス実装です。
@@ -250,7 +250,7 @@ export function AppShell({
               <Text hideBelow="sm" layerStyle="subtleText">
                 /
               </Text>
-              <Text textStyle="label" truncate>
+              <Text textStyle="uiLabel" truncate>
                 {pageTitle}
               </Text>
             </HStack>

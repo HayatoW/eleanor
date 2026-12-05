@@ -95,7 +95,7 @@ export function ProjectList() {
                       <ProjectPeek project={project}>
                         <Button variant="projectLink">
                           <Stack gap="1" align="start">
-                            <Text textStyle="label">{project.name}</Text>
+                            <Text textStyle="uiLabel">{project.name}</Text>
                             <Text textStyle="category" layerStyle="mutedText">
                               {project.category}
                             </Text>

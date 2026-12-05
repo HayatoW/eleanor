@@ -8,7 +8,8 @@ export const textStyles = defineTextStyles({
   body: { value: { fontSize: "sm", lineHeight: "tall" } },
   caption: { value: { fontSize: "xs" } },
   hint: { value: { fontSize: "xs", lineHeight: "tall" } },
-  label: { value: { fontSize: "sm", fontWeight: "medium" } },
+  // 標準の label と名前を分け、固定の行間がマージされないようにします。
+  uiLabel: { value: { fontSize: "sm", fontWeight: "medium" } },
   sectionLabel: { value: { fontSize: "xs", fontWeight: "medium" } },
   eyebrow: { value: { fontSize: "xs", fontWeight: "semibold", letterSpacing: "wider" } },
   step: { value: { fontSize: "xs", fontWeight: "semibold" } },
