@@ -22,13 +22,6 @@ const principles = [
     href: "https://chakra-ui.com/docs/theming/semantic-tokens",
   },
   {
-    title: "共通の見た目をテーマで定義する",
-    description:
-      "Button など単一の要素には recipe、Drawer など複数の部位には slot recipe を使います。文字は textStyles、背景や枠線は layerStyles にまとめ、画面側には配置と状態管理を残します。",
-    source: "src/theme/slot-recipes.ts",
-    href: "https://chakra-ui.com/docs/theming/slot-recipes",
-  },
-  {
     title: "Chakra UI の Drawer を使用する",
     description:
       "Drawer を右側に配置し、モーダルの既定値を保ちます。キーボードのフォーカス制御・Esc・背景クリック・スクロール制御は、Chakra UI の標準機能を使用しています。モバイルでは全幅で表示します。",
