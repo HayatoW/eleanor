@@ -17,6 +17,7 @@ import {
   Stack,
   Text,
   useBreakpointValue,
+  useSlotRecipe,
 } from "@chakra-ui/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -41,8 +42,8 @@ const navigation = [
 
 function useCurrentRouteId() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  // These static navigation paths follow Router's case-insensitive/slash matching.
-  // Full-path comparison excludes partial matches retained for 404 layouts.
+  // Router に合わせ、大文字・小文字と末尾のスラッシュを区別せずに現在地を判定します。
+  // パス全体を比較し、404 画面で残る親ルートの部分一致は除外します。
   // https://tanstack.com/router/latest/docs/framework/react/guide/route-matching
   const normalizedPath = pathname.toLowerCase().replace(/\/$/u, "") || "/";
   return navigation.find(({ to }) => to === normalizedPath)?.to;
@@ -56,21 +57,13 @@ function Brand({ compact = false }: { compact?: boolean }) {
       px={compact ? "0" : "group"}
       justify={compact ? "center" : "start"}
     >
-      <Flex
-        bg="brand.solid"
-        color="brand.contrast"
-        boxSize="8"
-        rounded="lg"
-        align="center"
-        justify="center"
-        flexShrink="0"
-      >
+      <Flex layerStyle="brandMark" boxSize="8" align="center" justify="center" flexShrink="0">
         <Icon size="md">
           <Layers />
         </Icon>
       </Flex>
       {!compact && (
-        <Heading size="lg" letterSpacing="tight">
+        <Heading size="lg" variant="brand">
           Eleanor
         </Heading>
       )}
@@ -89,21 +82,14 @@ function Navigation({
   return (
     <Stack as="nav" aria-label="メインナビゲーション" gap="inline" p={compact ? "inline" : "3"}>
       {navigation.map(({ to, label, icon }) => (
-        // asChild preserves TanStack Router's native anchor and active state.
+        // asChild で TanStack Router のリンク要素と現在地の状態をそのまま使います。
         // https://chakra-ui.com/docs/components/concepts/composition
         <Button
           key={to}
           asChild
-          variant="ghost"
+          variant="navigation"
           justifyContent={compact ? "center" : "start"}
-          color="fg.muted"
           title={compact ? label : undefined}
-          _hover={{ bg: "bg.muted" }}
-          _currentPage={{
-            bg: "brand.subtle",
-            color: "brand.fg",
-            _hover: { bg: "brand.subtle" },
-          }}
         >
           <Link
             to={to}
@@ -128,6 +114,10 @@ export function AppShell({
   children: ReactNode;
   defaultSidebarOpen?: boolean;
 }) {
+  // 独自のラッパーを作らず、テーマに定義した部位ごとのスタイルを適用します。
+  // https://chakra-ui.com/docs/theming/slot-recipes
+  const shellRecipe = useSlotRecipe({ key: "appShell" });
+  const styles = shellRecipe();
   const [sidebarOpen, setSidebarOpen] = useState(defaultSidebarOpen);
   const [mobileMenuLocation, setMobileMenuLocation] = useState<string | null>(null);
   const desktopToggleRef = useRef<HTMLButtonElement>(null);
@@ -135,13 +125,13 @@ export function AppShell({
   const isDesktop = useBreakpointValue({ base: false, md: true }, { ssr: false }) ?? false;
   const { resolvedTheme, forcedTheme, setTheme } = useTheme();
   const href = useRouterState({ select: (state) => state.location.href });
-  // Use the matched route, not the raw URL: Router accepts trailing slash/case variants.
+  // 現在地の判定をナビと共有し、表記の違いや 404 画面でもタイトルを一致させます。
   // https://tanstack.com/router/latest/docs/framework/react/guide/route-matching
   const routeId = useCurrentRouteId();
   const pageTitle = navigation.find(({ to }) => to === routeId)?.label ?? "ページが見つかりません";
   const isDark = (forcedTheme ?? resolvedTheme) === "dark";
 
-  // Clear stale modal state before rendering on route history/breakpoint changes.
+  // 履歴移動や画面幅の変更時は、描画前に不要になったモーダルの状態を解除します。
   // https://chakra-ui.com/docs/styling/responsive-design
   if (mobileMenuLocation !== null && (isDesktop || mobileMenuLocation !== href)) {
     setMobileMenuLocation(null);
@@ -149,23 +139,13 @@ export function AppShell({
 
   return (
     <Flex minH="100dvh">
-      {/* React 19 hoists this element to the document head, including in this SPA.
+      {/* React 19 は SPA でもこの要素をドキュメントの head に移します。
           https://react.dev/reference/react-dom/components/title */}
       <title>{`${pageTitle} | Eleanor`}</title>
-      <ChakraLink
-        href="#main-content"
-        position="fixed"
-        top="2"
-        left="2"
-        zIndex="skipNav"
-        bg="bg"
-        p="inline"
-        transform="translateY(-200%)"
-        _focus={{ transform: "translateY(0)" }}
-      >
+      <ChakraLink href="#main-content" css={styles.skipLink} p="inline">
         本文へ移動
       </ChakraLink>
-      {/* CSS breakpoints keep desktop and mobile presentation in sync with Chakra.
+      {/* Chakra の CSS ブレークポイントで、デスクトップとモバイルの表示を切り替えます。
           https://chakra-ui.com/docs/styling/responsive-design */}
       <Flex
         as="aside"
@@ -173,8 +153,7 @@ export function AppShell({
         direction="column"
         w={sidebarOpen ? "sidebar" : "sidebarRail"}
         flexShrink="0"
-        borderRightWidth="1px"
-        bg="bg"
+        css={styles.sidebar}
         position="sticky"
         top="0"
         h="100dvh"
@@ -184,33 +163,24 @@ export function AppShell({
         <Separator />
         <Box id="desktop-navigation" flex="1">
           {sidebarOpen && (
-            <Text
-              px="gutter"
-              pt="card"
-              pb="inline"
-              fontSize="xs"
-              fontWeight="medium"
-              color="fg.muted"
-            >
+            <Text px="gutter" pt="card" pb="inline" textStyle="sectionLabel" layerStyle="mutedText">
               ワークスペース
             </Text>
           )}
           <Navigation compact={!sidebarOpen} />
         </Box>
         {sidebarOpen && (
-          <Box m="group" p="group" borderWidth="1px" rounded="lg" bg="bg.subtle">
+          <Box m="group" p="group" layerStyle="outlinedInset">
             <HStack gap="inline" mb="inline">
               <Icon as={CircleHelp} size="sm" />
-              <Text fontSize="sm" fontWeight="medium">
-                Chakra UI v3 の実装サンプル
-              </Text>
+              <Text textStyle="uiLabel">Chakra UI v3 の実装サンプル</Text>
             </HStack>
-            <Text fontSize="xs" color="fg.muted" lineHeight="tall">
+            <Text textStyle="hint" layerStyle="mutedText">
               Chakra UI の標準を活かした、リファレンス実装です。
             </Text>
           </Box>
         )}
-        <Box p="group" borderTopWidth="1px">
+        <Box p="group" css={styles.toggleArea}>
           <Button
             ref={desktopToggleRef}
             w="full"
@@ -227,10 +197,11 @@ export function AppShell({
           </Button>
         </Box>
       </Flex>
-      {/* A modal Drawer supplies focus trapping, Escape, backdrop and focus return.
+      {/* モーダルの Drawer に、フォーカストラップ・Escape・背景・フォーカス復帰を任せます。
           https://chakra-ui.com/docs/components/drawer */}
       <Drawer.Root
         placement="start"
+        variant="navigation"
         open={mobileMenuLocation === href && !isDesktop}
         onOpenChange={({ open }) => setMobileMenuLocation(open ? href : null)}
         finalFocusEl={() => (isDesktop ? desktopToggleRef.current : mobileTriggerRef.current)}
@@ -242,7 +213,7 @@ export function AppShell({
               <Drawer.Header>
                 <Drawer.Title>ナビゲーション</Drawer.Title>
               </Drawer.Header>
-              <Drawer.Body p="0">
+              <Drawer.Body>
                 <Navigation onNavigate={() => setMobileMenuLocation(null)} />
               </Drawer.Body>
               <Drawer.CloseTrigger asChild>
@@ -260,8 +231,7 @@ export function AppShell({
             justify="space-between"
             gap="group"
             px={{ base: "gutterCompact", md: "gutter" }}
-            borderBottomWidth="1px"
-            bg="bg"
+            css={styles.header}
           >
             <HStack gap="inline" minW="0">
               <Drawer.Trigger asChild>
@@ -274,13 +244,13 @@ export function AppShell({
                   <Icon as={Menu} size="md" />
                 </IconButton>
               </Drawer.Trigger>
-              <Text hideBelow="sm" color="fg.muted" fontSize="sm">
+              <Text hideBelow="sm" textStyle="small" layerStyle="mutedText">
                 ワークスペース
               </Text>
-              <Text hideBelow="sm" color="fg.subtle">
+              <Text hideBelow="sm" layerStyle="subtleText">
                 /
               </Text>
-              <Text fontSize="sm" fontWeight="medium" truncate>
+              <Text textStyle="uiLabel" truncate>
                 {pageTitle}
               </Text>
             </HStack>
@@ -301,7 +271,7 @@ export function AppShell({
                 <Icon as={isDark ? Sun : Moon} size="md" />
               </IconButton>
               {/* https://chakra-ui.com/docs/components/avatar */}
-              <Avatar.Root size="xs" colorPalette="brand">
+              <Avatar.Root size="xs" tone="brand">
                 <Avatar.Fallback name="Eleanor サンプル">EL</Avatar.Fallback>
               </Avatar.Root>
             </HStack>
@@ -312,7 +282,7 @@ export function AppShell({
             tabIndex={-1}
             flex="1"
             p={{ base: "gutterCompact", md: "gutter" }}
-            outline="none"
+            css={styles.main}
           >
             <Box maxW="6xl" mx="auto">
               {children}
@@ -325,15 +295,14 @@ export function AppShell({
             gap="inline"
             justify="space-between"
             flexWrap="wrap"
-            fontSize="xs"
-            color="fg.muted"
+            css={styles.footer}
           >
             <Text>Eleanor · Reference workspace</Text>
             <ChakraLink
               href="https://chakra-ui.com/docs"
               target="_blank"
               rel="noreferrer"
-              color="fg.muted"
+              variant="muted"
             >
               Chakra UI ドキュメント <Icon as={ArrowUpRight} size="xs" />
             </ChakraLink>

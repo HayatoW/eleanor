@@ -3,7 +3,7 @@ import { ThemeProvider, type ThemeProviderProps } from "next-themes";
 
 import { system } from "../../theme/system";
 
-// The same provider is used by the SPA and Storybook; no separate story theme.
+// SPA と Storybook で同じ Provider を使い、テーマを別々に定義しません。
 // https://chakra-ui.com/docs/get-started/installation
 // https://chakra-ui.com/docs/components/concepts/color-mode
 export function Provider(props: ThemeProviderProps) {

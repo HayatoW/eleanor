@@ -64,20 +64,20 @@ function Home() {
       <SimpleGrid columns={{ base: 1, sm: 3 }} gap="group">
         {metrics.map(({ label, value, note, icon }) => (
           <Card.Root key={label} variant="outline">
-            <Card.Body p="card" gap="group">
+            <Card.Body gap="group">
               <HStack justify="space-between">
-                <Text fontSize="sm" color="fg.muted">
+                <Text textStyle="small" layerStyle="mutedText">
                   {label}
                 </Text>
-                <Icon as={icon} size="md" color="fg.muted" />
+                <Icon as={icon} size="md" layerStyle="mutedText" />
               </HStack>
-              <Heading size="3xl" fontWeight="medium">
+              <Heading size="3xl" textStyle="metric">
                 {value}
-                <Text as="span" fontSize="sm" color="fg.muted" ms="inline">
+                <Text as="span" textStyle="small" layerStyle="mutedText" ms="inline">
                   件
                 </Text>
               </Heading>
-              <Text fontSize="xs" color="fg.muted">
+              <Text textStyle="caption" layerStyle="mutedText">
                 {note}
               </Text>
             </Card.Body>
@@ -86,24 +86,23 @@ function Home() {
       </SimpleGrid>
       <ProjectList />
       <Card.Root variant="subtle">
-        <Card.Body p="card">
+        <Card.Body>
           <Flex gap="group" align="start" direction={{ base: "column", md: "row" }}>
             <Flex
               boxSize="10"
-              rounded="lg"
-              bg="brand.subtle"
+              layerStyle="brandTile"
               align="center"
               justify="center"
               flexShrink="0"
             >
-              <Icon as={Layers} color="brand.fg" size="md" />
+              <Icon as={Layers} size="md" />
             </Flex>
             <Box flex="1">
               <HStack gap="inline" mb="inline">
                 <Heading size="sm">共通のデザイントークン</Heading>
                 <Badge>Tokens</Badge>
               </HStack>
-              <Text fontSize="sm" color="fg.muted" lineHeight="tall">
+              <Text textStyle="body" layerStyle="mutedText">
                 アプリケーションと Storybook で、色と余白のデザイントークンを共有しています。
               </Text>
             </Box>

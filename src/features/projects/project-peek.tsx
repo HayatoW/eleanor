@@ -29,12 +29,13 @@ export interface ProjectPeekProps {
 export function ProjectPeek({ project, children, defaultOpen = false }: ProjectPeekProps) {
   const [open, setOpen] = useState(defaultOpen);
 
-  // Keep the accessible modal defaults: focus trap, scroll lock, Escape and focus return.
-  // A non-modal peek is deliberately avoided, per Chakra's accessibility guidance.
+  // 標準モーダルのフォーカストラップ・スクロール固定・Escape・フォーカス復帰を維持します。
+  // Chakra のアクセシビリティ指針に従い、非モーダルのサイドピークにはしません。
   // https://chakra-ui.com/docs/components/drawer
   return (
     <Drawer.Root
       placement="end"
+      variant="sidePeek"
       size={{ base: "full", sm: "md" }}
       open={open}
       onOpenChange={(details) => setOpen(details.open)}
@@ -51,22 +52,22 @@ export function ProjectPeek({ project, children, defaultOpen = false }: ProjectP
         <Drawer.Backdrop />
         <Drawer.Positioner>
           <Drawer.Content>
-            <Drawer.Header p="card" borderBottomWidth="1px">
+            <Drawer.Header>
               <Stack gap="inline" pe="8">
-                <Text fontSize="xs" color="fg.muted" fontWeight="medium">
+                <Text textStyle="sectionLabel" layerStyle="mutedText">
                   プロジェクトの詳細
                 </Text>
                 <Drawer.Title>{project.name}</Drawer.Title>
                 <Drawer.Description>一覧から離れずに、進み具合を確認できます。</Drawer.Description>
               </Stack>
             </Drawer.Header>
-            <Drawer.Body p="card">
+            <Drawer.Body>
               <Stack gap="section">
                 <Box>
-                  <Badge colorPalette={project.colorPalette} mb="group">
+                  <Badge status={project.status} mb="group">
                     {project.status}
                   </Badge>
-                  <Text color="fg.muted" lineHeight="tall">
+                  <Text layerStyle="mutedText" textStyle="body">
                     {project.description}
                   </Text>
                 </Box>
@@ -87,39 +88,33 @@ export function ProjectPeek({ project, children, defaultOpen = false }: ProjectP
                   </DataList.Item>
                 </DataList.Root>
                 {/* https://chakra-ui.com/docs/components/progress */}
-                <Progress.Root value={project.progress} size="sm">
+                <Progress.Root value={project.progress} size="sm" shape="full">
                   <HStack justify="space-between" mb="inline">
                     <Progress.Label>進捗</Progress.Label>
                     <Progress.ValueText />
                   </HStack>
-                  <Progress.Track rounded="full">
+                  <Progress.Track>
                     <Progress.Range />
                   </Progress.Track>
                 </Progress.Root>
                 <Separator />
-                <Box p="group" bg="bg.subtle" rounded="lg">
+                <Box p="group" layerStyle="inset">
                   <Heading size="sm" mb="inline">
                     このパターンについて
                   </Heading>
-                  <Text fontSize="sm" color="fg.muted" lineHeight="tall">
+                  <Text textStyle="body" layerStyle="mutedText">
                     Chakra UI の Drawer をそのまま組み合わせたサイドピークです。背景・Esc
                     キー・閉じるボタンで閉じると、開いたボタンへフォーカスが戻ります。
                   </Text>
                 </Box>
               </Stack>
             </Drawer.Body>
-            <Drawer.Footer
-              p="card"
-              borderTopWidth="1px"
-              justifyContent="space-between"
-              flexWrap="wrap"
-            >
+            <Drawer.Footer justifyContent="space-between" flexWrap="wrap">
               <Link
                 href="https://chakra-ui.com/docs/components/drawer"
                 target="_blank"
                 rel="noreferrer"
-                fontSize="sm"
-                color="brand.fg"
+                variant="documentation"
               >
                 Drawer のドキュメント <Icon as={ArrowUpRight} size="xs" />
               </Link>

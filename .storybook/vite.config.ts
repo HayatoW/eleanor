@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Storybook consumes the committed route tree. Do not run file-route generation
-// or route code-splitting here; those belong to the application's Vite pipeline.
+// Storybook はコミット済みのルートツリーを使います。ルートの生成とコード分割は
+// アプリ側の Vite に任せ、ここでは実行しません。
 export default defineConfig({ plugins: [react()] });

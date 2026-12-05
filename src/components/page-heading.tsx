@@ -12,13 +12,13 @@ export function PageHeading({
 }) {
   return (
     <Stack gap="inline">
-      <Text fontSize="xs" color="brand.fg" fontWeight="semibold" letterSpacing="wider">
+      <Text textStyle="eyebrow" layerStyle="brandText">
         {eyebrow}
       </Text>
-      <Heading as="h1" size={{ base: "2xl", md: "3xl" }} letterSpacing="tight">
+      <Heading as="h1" size={{ base: "2xl", md: "3xl" }} variant="page">
         {title}
       </Heading>
-      <Text color="fg.muted" fontSize="sm" lineHeight="tall">
+      <Text textStyle="body" layerStyle="mutedText">
         {description}
       </Text>
     </Stack>

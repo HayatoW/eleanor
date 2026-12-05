@@ -9,15 +9,15 @@ function Workspace({ initialPath }: { initialPath: "/" | "/tokens" | "/about" })
     () => createAppRouter(createMemoryHistory({ initialEntries: [initialPath] })),
     [initialPath],
   );
-  // A new initial route creates a new router; remount its loading lifecycle too.
+  // 初期ルートの変更時は Router を作り直すため、読み込み処理も再マウントします。
   return <RouterProvider key={initialPath} router={router} />;
 }
 
 const meta = {
   title: "Layout/Workspace",
   component: Workspace,
-  // Full application examples belong in Canvas: iframe Docs cannot sync Controls
-  // or globals, while inline Docs would share scroll restoration with the page.
+  // アプリ全体の例は Canvas に表示します。iframe の Docs では Controls・globals が同期せず、
+  // インラインの Docs ではページとスクロール復元の処理が干渉するためです。
   // https://storybook.js.org/docs/writing-docs/autodocs
   tags: ["!autodocs"],
   args: { initialPath: "/" },

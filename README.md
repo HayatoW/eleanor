@@ -40,15 +40,19 @@ CI では lint・format・型チェック・アプリと Storybook の両ビル�
 
 ## 構成と設計の約束
 
-| 場所                                  | 役割                                                                         |
-| ------------------------------------- | ---------------------------------------------------------------------------- |
-| `src/theme/system.ts`                 | 唯一のテーマ定義。`defaultConfig` を継承し、意味のある余白と画面サイズを追加 |
-| `src/components/ui/provider.tsx`      | アプリ／Storybook 共通の ChakraProvider + next-themes                        |
-| `src/components/layout/app-shell.tsx` | ヘッダー、開閉メニュー、モバイルナビゲーション                               |
-| `src/features/projects/`              | 架空データ、一覧、詳細 Drawer                                                |
-| `src/routes/`                         | TanStack Router のファイルルート                                             |
-| `src/stories/`                        | 実際のコンポーネントを使う CSF stories                                       |
-| `.storybook/`                         | 共通 Provider、テーマ切替、Storybook 専用 Vite 設定                          |
+| 場所                                  | 役割                                                             |
+| ------------------------------------- | ---------------------------------------------------------------- |
+| `src/theme/system.ts`                 | テーマの入口とトークン定義。`defaultConfig` に共通スタイルを追加 |
+| `src/theme/recipes.ts`                | Button・Badge・Heading・Link の用途別スタイル                    |
+| `src/theme/slot-recipes.ts`           | AppShell・Card・Drawer・Table・Avatar の部位別スタイル           |
+| `src/theme/text-styles.ts`            | 見出し補助・本文・注記などの文字スタイル                         |
+| `src/theme/layer-styles.ts`           | 共通の文字色・背景・枠線・装飾                                   |
+| `src/components/ui/provider.tsx`      | アプリ／Storybook 共通の ChakraProvider + next-themes            |
+| `src/components/layout/app-shell.tsx` | ヘッダー、開閉メニュー、モバイルナビゲーション                   |
+| `src/features/projects/`              | 架空データ、一覧、詳細 Drawer                                    |
+| `src/routes/`                         | TanStack Router のファイルルート                                 |
+| `src/stories/`                        | 実際のコンポーネントを使う CSF stories                           |
+| `.storybook/`                         | 共通 Provider、テーマ切替、Storybook 専用 Vite 設定              |
 
 ### 余白と色
 
@@ -65,7 +69,25 @@ Chakra の 4px ベースの標準スケールを変更せず、`semanticTokens.s
 
 構造的な余白は `gap="section"`、`p="card"` などで指定し、小さな調整には標準トークンを使います。ページ余白は `p={{ base: "gutterCompact", md: "gutter" }}` で統一しています。CLI の型生成で独自トークンの入力補完を利用できます。`strictTokens` は有効にせず、`auto`・`0`・`1px` の境界線などは標準の CSS 値を素直に使います。
 
-色は `bg`、`fg.muted`、`border` といった標準 semantic token を優先します。追加色はアプリ背景の `canvas` と、標準の teal の明暗に追従する `brand` の semantic palette です。ブランドの色相は `system.ts` の `brand` の参照先だけで変更でき、`html` の `colorPalette` をアプリ・Storybook・Portal が共有します。ボタンやカードの recipe は標準のままです。
+色はテーマ内で `bg`、`fg.muted`、`border` といった標準 semantic token を優先します。追加色はアプリ背景の `canvas` と、標準の teal の明暗に追従する `brand` の semantic palette です。ブランドの色相は `system.ts` の `brand` の参照先だけで変更でき、`html` の `colorPalette` をアプリ・Storybook・Portal が共有します。標準 recipe を継承し、用途別の variant や部位のスタイルだけを拡張しています。
+
+### 見た目と配置の境界
+
+色・文字・背景・枠線・角丸・ホバー／現在地の表示は `src/theme/` に定義します。コンポーネント内にスタイルオブジェクトを再定義せず、Chakra の標準 API で参照します。
+
+| 目的                     | テーマの定義           | 画面側の使用例                                               |
+| ------------------------ | ---------------------- | ------------------------------------------------------------ |
+| 単一の要素の共通スタイル | `recipes`              | `<Button variant="navigation">`                              |
+| 複数の部位の共通スタイル | `slotRecipes`          | `<Drawer.Root variant="sidePeek">`                           |
+| アプリ独自の複数部位     | `slotRecipes.appShell` | `useSlotRecipe({ key: "appShell" })` → `css={styles.header}` |
+| 文字のサイズ・太さ・行間 | `textStyles`           | `<Text textStyle="caption">`                                 |
+| 文字色・背景・枠線など   | `layerStyles`          | `<Text layerStyle="mutedText">`                              |
+
+たとえばナビ項目のホバー・現在地表示は Button の `navigation` variant、一覧の行から開くボタンは `projectLink` variant です。Card の `composition="projectList"` はヘッダー・本文・フッターの共通余白を、Drawer の `variant="sidePeek"` は各部位の余白と区切り線を定義します。プロジェクトデータには色を持たせず、Badge の `status` variant がステータスに応じた色を決めます。
+
+画面固有の配置（Flex の向き・gap・幅・位置・レスポンシブな表示切り替え）は style props に残します。これは画面の構造を読めるようにするためです。既存の `size`・`variant`・`shape` は標準 recipe の選択なので、そのまま使用します。たとえば Progress の角丸には独自の指定を足さず、標準の `shape="full"` を使います。
+
+トークン一覧の `bg={name}` とトークン参照による棒の幅だけは、表示対象のデータそのものです。テーマに値を複製せず、実際のトークンを表示します。recipe や style の追加・変更後は `npm run typegen` で型を更新してください（`postinstall` と型チェックでも実行されます）。
 
 ### アクセシビリティ
 
@@ -79,6 +101,10 @@ Chakra の 4px ベースの標準スケールを変更せず、`semanticTokens.s
 - [Theming overview / createSystem / strictTokens](https://chakra-ui.com/docs/theming/overview)
 - [Design tokens](https://chakra-ui.com/docs/theming/tokens)
 - [Semantic tokens](https://chakra-ui.com/docs/theming/semantic-tokens)
+- [Recipes](https://chakra-ui.com/docs/theming/recipes)
+- [Slot recipes](https://chakra-ui.com/docs/theming/slot-recipes)
+- [Text styles](https://chakra-ui.com/docs/styling/text-styles)
+- [Layer styles](https://chakra-ui.com/docs/styling/layer-styles)
 - [CLI / typegen と CI](https://chakra-ui.com/docs/get-started/cli)
 - [Composition / asChild](https://chakra-ui.com/docs/components/concepts/composition)
 - [Responsive design](https://chakra-ui.com/docs/styling/responsive-design)

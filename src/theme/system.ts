@@ -1,6 +1,10 @@
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
+import { layerStyles } from "./layer-styles";
+import { recipes } from "./recipes";
+import { slotRecipes } from "./slot-recipes";
+import { textStyles } from "./text-styles";
 
-// Keep Chakra's default recipes and scales; only add application-level decisions.
+// Chakra 標準の recipe とスケールを保ち、アプリ固有の定義だけを追加します。
 // https://chakra-ui.com/docs/theming/overview
 const config = defineConfig({
   globalCss: {
@@ -8,6 +12,10 @@ const config = defineConfig({
     html: { colorPalette: "brand" },
   },
   theme: {
+    recipes,
+    slotRecipes,
+    textStyles,
+    layerStyles,
     tokens: {
       sizes: {
         sidebar: { value: "15rem" },
@@ -15,13 +23,13 @@ const config = defineConfig({
         header: { value: "4rem" },
       },
     },
-    // Semantic aliases express intent. Changing a role updates the app AND stories.
+    // semantic token に用途を表す別名を定義し、変更をアプリと Storybook の両方に反映します。
     // https://chakra-ui.com/docs/theming/semantic-tokens
     semanticTokens: {
       colors: {
         canvas: { value: { base: "{colors.gray.50}", _dark: "{colors.gray.950}" } },
-        // Alias Chakra's complete semantic palette, including its dark values.
-        // Change the source palette here; components never name the brand hue.
+        // ダークモードを含む Chakra 標準の semantic palette 全体を参照します。
+        // ブランドの色相はここだけで切り替え、コンポーネントでは直接指定しません。
         // https://chakra-ui.com/docs/theming/customization/colors
         brand: {
           solid: { value: "{colors.teal.solid}" },

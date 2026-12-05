@@ -58,23 +58,22 @@ function About() {
       />
       {principles.map(({ title, description, source, href }, index) => (
         <Card.Root key={title} variant="outline">
-          <Card.Body p="card" gap="group">
-            <Text fontSize="xs" color="brand.fg" fontWeight="semibold">
+          <Card.Body gap="group">
+            <Text textStyle="step" layerStyle="brandText">
               0{index + 1}
             </Text>
             <Heading size="md">{title}</Heading>
-            <Text color="fg.muted" fontSize="sm" lineHeight="tall">
+            <Text textStyle="body" layerStyle="mutedText">
               {description}
             </Text>
-            <Code alignSelf="start" whiteSpace="normal" wordBreak="break-all">
+            <Code alignSelf="start" textStyle="sourcePath">
               {source}
             </Code>
             <Link
               href={href}
               target="_blank"
               rel="noreferrer"
-              fontSize="sm"
-              color="brand.fg"
+              variant="documentation"
               alignSelf="start"
             >
               公式ドキュメント

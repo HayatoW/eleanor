@@ -11,7 +11,6 @@ export const projects = [
     date: "2026-12-04",
     updated: "12月4日",
     progress: 72,
-    colorPalette: "brand",
   },
   {
     id: "navigation",
@@ -24,7 +23,6 @@ export const projects = [
     date: "2026-12-03",
     updated: "12月3日",
     progress: 90,
-    colorPalette: "purple",
   },
   {
     id: "peek",
@@ -37,7 +35,6 @@ export const projects = [
     date: "2026-12-02",
     updated: "12月2日",
     progress: 48,
-    colorPalette: "brand",
   },
   {
     id: "stories",
@@ -50,7 +47,6 @@ export const projects = [
     date: "2026-12-01",
     updated: "12月1日",
     progress: 100,
-    colorPalette: "gray",
   },
 ] as const;
 
